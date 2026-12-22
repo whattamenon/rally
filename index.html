@@ -1287,5 +1287,26 @@ function frame(f){const prep=()=>{picked.add('run');picked.add('yoga');syncSport
   if(f==='cel'){tear(b);return}
   openSheet('vsheet');if(f==='join-social')document.querySelector('.soc[data-via=Google]').click();if(f==='join-phone')$('usePhone').click();if(f==='join2'||f==='join3')$('sendCode').click();if(f==='join3')setTimeout(()=>$('toName').click(),1600)},700)}
 document.fonts.ready.then(()=>F?frame(F):show('splash'));
-</script><script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js'));</script>
+</script><script>
+/* back gesture: Android/browser back moves one screen back */
+(function(){if(/^#f=/.test(location.hash))return;
+var SKIP={splash:1,posted:1,find:1},TABS={crews:1,me:1},st=[cur],bi=0,ign=0,ok=true,base=show,dim=document.getElementById('dim');
+function push(){try{history.pushState({rally:1},'');bi++}catch(e){ok=false}}
+function sync(){if(!ok||ign)return;var want=st.length-1;while(ok&&bi<want)push();if(bi>want){ign++;var k=bi-want;bi=want;try{history.go(-k)}catch(e){ign--;ok=false}}}
+function overlay(){var m=document.querySelector('.scr.on .pmenu.on');if(m){var sh=m.parentNode.querySelector('.mshade.on');if(sh)sh.click();else m.classList.remove('on');return true}
+ if(document.querySelector('.sheet.on')||(dim&&dim.classList.contains('on'))){closeSheets();return true}return false}
+try{history.replaceState({rally:1},'')}catch(e){ok=false}
+show=function(id){var prev=cur;base(id);if(!ok||id===prev)return;var top=st.length-1,i=st.lastIndexOf(id);
+ if(i>=0)st=st.slice(0,i+1);
+ else if(id==='home')st=['home'];
+ else if(prev==='posted'){st.pop();if(st[st.length-1]==='post')st.pop();st.push(id)}
+ else if(SKIP[prev]||(TABS[id]&&TABS[prev]))st[top]=id;
+ else st.push(id);
+ sync()};
+addEventListener('popstate',function(){if(ign>0){ign--;sync();return}
+ bi--;if(overlay()){push();return}
+ if(st.length<2){bi=0;return}st.pop();base(st[st.length-1]);sync()});
+})();
+</script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js'));</script>
 </body></html>
